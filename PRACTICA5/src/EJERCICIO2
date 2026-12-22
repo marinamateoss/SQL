@@ -1,0 +1,6 @@
+SELECT original_language, ROUND(AVG(vote_average), 2) AS media
+FROM movies
+WHERE vote_count >= 50
+GROUP BY original_language
+HAVING COUNT(*) >= 5
+   AND AVG(vote_average) > 6.5;

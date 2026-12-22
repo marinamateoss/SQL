@@ -1,0 +1,19 @@
+WITH promedio_idioma AS (
+    SELECT
+        original_language,
+        AVG(vote_average) AS media_idioma
+    FROM movies
+    WHERE original_language IS NOT NULL
+      AND vote_average IS NOT NULL
+    GROUP BY original_language
+)
+SELECT
+    m.title,
+    m.original_language,
+    m.vote_average,
+    p.media_idioma
+FROM movies AS m
+JOIN promedio_idioma AS p
+    ON m.original_language = p.original_language
+WHERE m.vote_average > p.media_idioma
+ORDER BY m.vote_average DESC;

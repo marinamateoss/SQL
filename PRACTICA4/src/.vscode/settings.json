@@ -1,0 +1,10 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "MOVIEDB",
+            "database": "C:\\Users\\marin\\OneDrive\\BLACK _OPS\\SQL\\PRACTICA 4\\data"
+        }
+    ]
+}

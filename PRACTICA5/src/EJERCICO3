@@ -1,0 +1,6 @@
+SELECT original_language, ROUND(AVG(runtime), 1) AS duracion_media
+FROM movies
+WHERE runtime <> 0
+GROUP BY original_language
+HAVING COUNT(*) >= 20
+ORDER BY duracion_media DESC;

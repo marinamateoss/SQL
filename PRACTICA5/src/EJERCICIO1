@@ -1,0 +1,5 @@
+SELECT original_language, COUNT(*) AS cantidad
+FROM movies
+GROUP BY original_language
+HAVING COUNT(*) > 20
+ORDER BY cantidad DESC;

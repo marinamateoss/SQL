@@ -1,0 +1,3 @@
+SELECT COUNT(*) AS peliculas_sin_tagline
+FROM movies
+WHERE tagline IS NULL;
