@@ -1,0 +1,20 @@
+WITH recuento_ciudades AS (
+    SELECT countrycode, COUNT(*) AS ciudades
+    FROM city
+    GROUP BY countrycode
+),
+recuento_idiomas AS (
+    SELECT countrycode, COUNT(*) AS idiomas
+    FROM countrylanguage
+    GROUP BY countrycode
+)
+SELECT country.name,
+       recuento_ciudades.ciudades,
+       recuento_idiomas.idiomas
+FROM country
+INNER JOIN recuento_ciudades
+    ON country.code = recuento_ciudades.countrycode
+INNER JOIN recuento_idiomas
+    ON country.code = recuento_idiomas.countrycode
+WHERE country.continent = 'South America'
+ORDER BY recuento_ciudades.ciudades DESC;

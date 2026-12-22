@@ -1,0 +1,13 @@
+WITH peliculas_clasificadas AS (
+    SELECT CASE
+               WHEN runtime < 90 THEN 'Corta'
+               WHEN runtime <= 120 THEN 'Normal'
+               ELSE 'Larga'
+           END AS tipo
+    FROM movies
+    WHERE runtime IS NOT NULL
+)
+SELECT tipo, COUNT(*) AS cantidad
+FROM peliculas_clasificadas
+GROUP BY tipo
+ORDER BY cantidad DESC;

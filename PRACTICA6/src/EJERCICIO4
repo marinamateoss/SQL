@@ -1,0 +1,13 @@
+SELECT title, original_language, budget
+FROM movies
+WHERE budget > 50000000
+  AND NOT (
+      original_language = 'en'
+      OR original_language = 'fr'
+      OR original_language = 'es'
+  )
+ORDER BY budget DESC;
+
+
+
+
